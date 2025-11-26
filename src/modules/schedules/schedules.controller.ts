@@ -1,7 +1,7 @@
 import { Controller, Get, Post, Patch, Param, Delete, Body, Query } from "@nestjs/common"
-import { UpdateWorkDto } from "src/dto/update-work.dto"
 import { SchedulesService } from "./schedules.service"
 import { CreateScheduleDto } from "src/dto/create-schedule.dto"
+import { UpdateScheduleDto } from "src/dto/update-schedule.dto"
 
 @Controller("schedules")
 export class SchedulesController {
@@ -23,7 +23,7 @@ export class SchedulesController {
   }
 
   @Patch(":id")
-  update(@Param("id") id: string, @Body() updateWorkDto: UpdateWorkDto) {
+  update(@Param("id") id: string, @Body() updateWorkDto: UpdateScheduleDto) {
     return this.schedulesService.update(id, updateWorkDto)
   }
 

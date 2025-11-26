@@ -38,9 +38,22 @@ export class WorksService {
     
   }
 
-  async findAll(group?:string): Promise<any> {
+  async findAll(group?:string,time_end?:string,time_start?:string): Promise<any> {
     if(group){
-      const works = await this.worksRepository.find({where:{group:In([group])}});
+      // const start = new Date(time_start).toISOString().split('T')[0];
+      //   const end = new Date(time_end).toISOString().split('T')[0];
+      //   const data = await this.worksRepository
+      //     .createQueryBuilder('work')
+      //     .leftJoinAndSelect('work.activity', 'activity')
+      //     .leftJoinAndSelect('work.list_user', 'list_user')
+      //     .leftJoinAndSelect('work.status', 'status-work')
+      //     .where(
+      //       ' DATE(work.time_end) >= :start AND DATE(work.time_end) <= :end',
+      //       { start, end },
+      //     )
+      //     .orderBy('work.time_end', 'ASC')
+      //     .getMany();
+      const works = await this.worksRepository.find({relations:['users','users.user','group'],where:{group:In([group])}});
 
       return {
         statusCode: HttpStatus.OK,
@@ -48,7 +61,7 @@ export class WorksService {
         data: works,
       };
     }
-    const works = await this.worksRepository.find();
+    const works = await this.worksRepository.find({relations:['users','users.user','group']});
 
     return {
       statusCode: HttpStatus.OK,

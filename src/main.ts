@@ -48,7 +48,7 @@ async function bootstrap() {
     res.header("Access-Control-Allow-Headers", "Origin, X-Requested-With, Content-Type, Accept");
     next();
   },
-  express.static(path.join(__dirname, "../dist/public"))
+  express.static(path.join(__dirname, "../public"))
 )
   app.use(cookieParser());
   app.use(bodyParser.json({ limit: '300mb' }));

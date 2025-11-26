@@ -1,12 +1,14 @@
-import { Entity, PrimaryGeneratedColumn, Column,CreateDateColumn,UpdateDateColumn, TreeChildren, TreeParent, OneToMany, JoinColumn  } from "typeorm"
+import { Entity, PrimaryGeneratedColumn, Column,CreateDateColumn,UpdateDateColumn, TreeChildren, TreeParent, OneToMany, JoinColumn, Tree  } from "typeorm"
 import { Users } from "./users.entity";
 import { PermissionUser } from "./permission_user.entity";
 import { Documents } from "./document.entity";
 import { Schedules } from "./schedule.entity";
 import { PermissionGroup } from "./permission_group.entity";
+import { FolderGroup } from "./folder_group.entity";
+import { Folders } from "./folder.entity";
 
 
-
+@Tree("closure-table")
 @Entity("groups")
 export class Groups {
   @PrimaryGeneratedColumn("uuid")
@@ -48,6 +50,12 @@ export class Groups {
 
   @OneToMany(() => PermissionGroup, (order) => order.group_one)
   group_one: PermissionGroup[];
+
+  @OneToMany(() => FolderGroup, (order) => order.group)
+  foldergroups: FolderGroup[];
+
+  @OneToMany(() => Folders, (order) => order.group)
+  folders: Folders[];
 
   @OneToMany(() => PermissionGroup, (order) => order.group_two)
   group_two: PermissionGroup[];

@@ -34,4 +34,7 @@ export class CreateUserDto {
   @IsString()
   @IsOptional()
   group?: string; // id group
+
+  @IsOptional()
+  groups?: string[]; // id group
 }

@@ -21,4 +21,7 @@ export class CreateGroupDto {
   @IsString()
   @IsOptional()
   parent?: string; 
+
+  @IsOptional()
+  groups?: string[]; 
 }

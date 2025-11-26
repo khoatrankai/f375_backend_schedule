@@ -25,6 +25,10 @@ export class CreateDocumentDto {
   @IsOptional()
   user?: string | null;    // user id
 
+  @IsString()
+  @IsOptional()
+  folder?: string | null;   // group id
+
   @IsBoolean()
   @IsOptional()
   urgent?: boolean;

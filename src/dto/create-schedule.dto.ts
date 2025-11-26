@@ -16,6 +16,10 @@ export class CreateScheduleDto {
 
   @IsString()
   @IsOptional()
+  location?: string;
+
+  @IsString()
+  @IsOptional()
   group?: string | null;   // group id
 
   // List userId cho bảng UserSchedule

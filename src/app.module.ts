@@ -9,6 +9,7 @@ import { SchedulesModule } from './modules/schedules/schedules.module';
 import { WorksModule } from './modules/works/works.module';
 // import { UsersModule } from './modules/users/users.module';
 import { DocumentsModule } from './modules/documents/documents.module';
+import { FoldersModule } from './modules/folders/folders.module';
 
 @Module({
   providers: [
@@ -22,7 +23,7 @@ import { DocumentsModule } from './modules/documents/documents.module';
     isGlobal: true, 
   }),
     DatabaseModule,GroupsModule,UsersModule
-    ,SchedulesModule,WorksModule,DocumentsModule
+    ,SchedulesModule,WorksModule,DocumentsModule,FoldersModule
   ]
 })
 export class AppModule {}

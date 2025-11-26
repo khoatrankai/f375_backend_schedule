@@ -13,6 +13,9 @@ export class Schedules {
   name: string;
 
   @Column({ type: 'text',nullable:true })
+  location: string;
+
+  @Column({ type: 'text',nullable:true })
   description: string;
 
   @ManyToOne(() => Groups, { onDelete: 'SET NULL' })

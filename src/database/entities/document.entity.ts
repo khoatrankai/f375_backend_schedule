@@ -1,6 +1,7 @@
 import { Entity, PrimaryGeneratedColumn, Column, ManyToOne, JoinColumn,CreateDateColumn,UpdateDateColumn  } from "typeorm"
 import { Groups } from "./group.entity";
 import { Users } from "./users.entity";
+import { Folders } from "./folder.entity";
 
 
 @Entity("documents")
@@ -24,6 +25,10 @@ export class Documents {
   @ManyToOne(() => Users, { onDelete: 'SET NULL' })
   @JoinColumn({ name: 'user' })
   user: Users; 
+
+  @ManyToOne(() => Folders, { onDelete: 'SET NULL' })
+  @JoinColumn({ name: 'folder' })
+  folder: Folders; 
   
   @Column({ type: 'bit', default: false })
   urgent: boolean;

@@ -12,6 +12,9 @@ import { Schedules } from './entities/schedule.entity';
 import { UserSchedule } from './entities/user_schedule.entity';
 import { UserWork } from './entities/user_work.entity';
 import { Works } from './entities/work.entity';
+import { FolderGroup } from './entities/folder_group.entity';
+import { FolderUser } from './entities/folder_user.entity';
+import { Folders } from './entities/folder.entity';
 // import { PermissionGroup } from './entities/permission_group.entity';
 // import { PermissionUser } from './entities/permission_user.entity';
 // import { Schedules } from './entities/schedule.entity';
@@ -55,10 +58,10 @@ import { Works } from './entities/work.entity';
           password: configService.get<string>('DB_PASSWORD'),
           database: dbName,
           entities: [
-            Groups,Users,PermissionUser,Documents,Schedules,UserSchedule,UserWork,Works,PermissionGroup
+            Groups,Users,PermissionUser,Documents,Schedules,UserSchedule,UserWork,Works,PermissionGroup,FolderGroup,FolderUser,Folders,FolderGroup
           ],
-          synchronize: true,
-          dropSchema:true,
+          // synchronize: true,
+          // dropSchema:true,
           options: {
             encrypt: false,
             trustServerCertificate: true,

@@ -5,6 +5,7 @@ import { CreateUserDto } from "src/dto/create-user.dto"
 import { UpdateUserDto } from "src/dto/update-user.dto"
 import { Users } from "src/database/entities/users.entity"
 import { Groups } from "src/database/entities/group.entity"
+import { PermissionUser } from "src/database/entities/permission_user.entity"
 
 @Injectable()
 export class UsersService {
@@ -13,12 +14,20 @@ export class UsersService {
     private usersRepository: Repository<Users>,
     @InjectRepository(Groups)
     private groupsRepository: Repository<Groups>,
+    @InjectRepository(PermissionUser)
+    private permissionUsersRepository: Repository<PermissionUser>,
   ) {}
 
   async create(createUserDto: CreateUserDto) {
     const group = await this.groupsRepository.findOne({ where: { id: createUserDto.group } })
     const user = this.usersRepository.create({ ...createUserDto, group })
     const result = await this.usersRepository.save(user)
+    if(createUserDto.groups && result){
+      const newGroups = createUserDto?.groups?.map(dt => {
+        return this.permissionUsersRepository.create({user:result,group:{id:dt}})
+      })
+      await this.permissionUsersRepository.save(newGroups)
+    }
     return {
       statusCode: HttpStatus.CREATED,
       message: "User created successfully",
@@ -29,6 +38,8 @@ export class UsersService {
   async findAll(role?: string) {
   const query = this.usersRepository.createQueryBuilder("user")
     .leftJoinAndSelect("user.group", "group")
+    .leftJoinAndSelect("user.permission", "permission")
+    .leftJoinAndSelect("permission.group", "permission_group")
 
   if (role) {
     query.andWhere("user.role = :role", { role })
@@ -44,7 +55,7 @@ export class UsersService {
 }
   async login(data:any) {
     const users = await this.usersRepository.findOne({
-      where: { email:In([data?.email]),password:In([data?.password]) },
+      where: { email:data?.email,password:data?.password },
       relations: ["group"],
     })
     return {
@@ -75,6 +86,13 @@ export class UsersService {
     const user = await this.findOne(id).then(res => res.data)
     Object.assign(user, updateUserDto)
     const result = await this.usersRepository.save(user)
+    if(updateUserDto.groups && result){
+      await this.permissionUsersRepository.delete({user:result})
+      const newGroups = updateUserDto?.groups?.map(dt => {
+        return this.permissionUsersRepository.create({user:result,group:{id:dt}})
+      })
+      await this.permissionUsersRepository.save(newGroups)
+    }
     return {
       statusCode: HttpStatus.OK,
       message: "User updated successfully",

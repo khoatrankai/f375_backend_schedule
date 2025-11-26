@@ -40,7 +40,7 @@ export class SchedulesService {
 
   async findAll(group?:string): Promise<any> {
     if(group){
-      const schedules = await this.schedulesRepository.find({where:{group:In([group])}});
+      const schedules = await this.schedulesRepository.find({where:{group:In([group])},relations:['group','users']});
 
       return {
         statusCode: HttpStatus.OK,
@@ -48,7 +48,7 @@ export class SchedulesService {
         data: schedules,
       };
     }
-    const schedules = await this.schedulesRepository.find();
+    const schedules = await this.schedulesRepository.find({relations:['group','users']});
 
     return {
       statusCode: HttpStatus.OK,
@@ -62,7 +62,7 @@ export class SchedulesService {
   async findOne(id: string): Promise<any> {
     const schedule = await this.schedulesRepository.findOne({
       where: { id },
-      relations: ["users"],
+      relations: ["users","group"],
     });
 
     if (!schedule) {
@@ -90,7 +90,7 @@ export class SchedulesService {
         await this.userSchedulesRepository.save(dataNew)
       }
       return {
-        statusCode:HttpStatus.CREATED,
+        statusCode:HttpStatus.OK,
         message:"Lịch trình đã được cập nhật"
       }
    
